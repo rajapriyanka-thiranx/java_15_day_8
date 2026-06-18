@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 8 - Constructors in Java</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#0a0e1a;
+    --card:#111827;
+    --border:#1e2d45;
+    --orange:#f89820;
+    --blue:#4dabf7;
+    --green:#69db7c;
+    --red:#ff6b6b;
+    --text:#e8edf5;
+    --muted:#8899aa;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:40px;
+}
+
+.hero{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.hero h1{
+    font-family:'Syne',sans-serif;
+    font-size:3rem;
+    color:var(--orange);
+}
+
+.hero p{
+    color:var(--muted);
+    margin-top:15px;
+}
+
+.section{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:30px;
+    margin-bottom:25px;
+}
+
+.section h2{
+    color:var(--orange);
+    margin-bottom:15px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-top:20px;
+}
+
+.card{
+    background:#1a2235;
+    border:1px solid var(--border);
+    padding:20px;
+    border-radius:12px;
+}
+
+.card h3{
+    color:var(--orange);
+    margin-bottom:10px;
+}
+
+.code{
+    background:#000;
+    padding:20px;
+    border-radius:10px;
+    overflow:auto;
+    margin-top:15px;
+}
+
+pre{
+    color:#69db7c;
+    font-size:14px;
+}
+
+.exercise{
+    padding:12px;
+    background:#1a2235;
+    border-radius:8px;
+    margin:10px 0;
+}
+
+.flow{
+    text-align:center;
+    margin-top:20px;
+    font-size:20px;
+}
+
+.footer{
+    text-align:center;
+    padding:20px;
+    color:var(--muted);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="hero">
+        <h1>🏗️ Day 8 - Constructors in Java</h1>
+        <p>Learn how constructors initialize objects automatically when they are created.</p>
+    </div>
+
+    <div class="section">
+
+        <h2>🤔 What is a Constructor?</h2>
+
+        <p>
+            A constructor is a special method that is automatically called when an object is created.
+            It is used to initialize object data.
+        </p>
+
+        <div class="flow">
+            Create Object ➜ Constructor Executes ➜ Object Initialized
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>👨 Student</h3>
+                <p>Initialize student name and marks automatically.</p>
+            </div>
+
+            <div class="card">
+                <h3>🚗 Vehicle</h3>
+                <p>Set vehicle model and brand during object creation.</p>
+            </div>
+
+            <div class="card">
+                <h3>🏦 Bank Account</h3>
+                <p>Initialize account details when account is created.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>📌 Constructor Rules</h2>
+
+        <ul>
+            <li>✔ Constructor name must be same as class name.</li>
+            <li>✔ Constructors do not have a return type.</li>
+            <li>✔ Automatically called when object is created.</li>
+            <li>✔ Used to initialize object variables.</li>
+        </ul>
+
+    </div>
+
+    <div class="section">
+
+        <h2>⚡ Default Constructor</h2>
+
+        <p>
+            A constructor without parameters is called a default constructor.
+        </p>
+
+        <div class="code">
+<pre>
+class Student {
+
+    Student(){
+        System.out.println("Student Object Created");
+    }
+
+}
+
+public class Main {
+
+    public static void main(String[] args){
+        Student s1 = new Student();
+    }
+
+}
+</pre>
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>📥 Parameterized Constructor</h2>
+
+        <p>
+            A constructor that accepts values is called a parameterized constructor.
+        </p>
+
+        <div class="code">
+<pre>
+class Student {
+
+    String name;
+
+    Student(String name){
+        this.name = name;
+    }
+
+}
+
+Student s1 = new Student("Priya");
+</pre>
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>🔍 Understanding this Keyword</h2>
+
+        <p>
+            The <strong>this</strong> keyword refers to the current object.
+        </p>
+
+        <div class="code">
+<pre>
+class Employee {
+
+    String name;
+
+    Employee(String name){
+        this.name = name;
+    }
+
+}
+</pre>
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>💻 Example: Student Constructor</h2>
+
+        <div class="code">
+<pre>
+class Student {
+
+    String name;
+    int age;
+
+    Student(String name, int age){
+        this.name = name;
+        this.age = age;
+    }
+
+    void display(){
+        System.out.println(name + " " + age);
+    }
+
+}
+
+public class Main {
+
+    public static void main(String[] args){
+
+        Student s1 = new Student("Priya", 20);
+
+        s1.display();
+    }
+
+}
+</pre>
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>🔄 Constructor Overloading</h2>
+
+        <p>
+            Multiple constructors can exist in the same class with different parameters.
+        </p>
+
+        <div class="code">
+<pre>
+class Student {
+
+    Student(){
+        System.out.println("Default Constructor");
+    }
+
+    Student(String name){
+        System.out.println(name);
+    }
+
+}
+</pre>
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>💻 Example: Constructor Overloading</h2>
+
+        <div class="code">
+<pre>
+class Product {
+
+    Product(){
+        System.out.println("Product Created");
+    }
+
+    Product(String name){
+        System.out.println("Product: " + name);
+    }
+
+}
+</pre>
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>⚠️ Common Mistakes</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>❌ Adding Return Type</h3>
+                <p>Constructors should not have any return type.</p>
+            </div>
+
+            <div class="card">
+                <h3>❌ Wrong Constructor Name</h3>
+                <p>Constructor name must exactly match class name.</p>
+            </div>
+
+            <div class="card">
+                <h3>❌ Forgetting this Keyword</h3>
+                <p>Can cause confusion between local and instance variables.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>✏️ Practice Exercises</h2>
+
+        <div class="exercise">
+            1. Create Student.java using a default constructor.
+        </div>
+
+        <div class="exercise">
+            2. Create Employee.java using a parameterized constructor.
+        </div>
+
+        <div class="exercise">
+            3. Create Product.java and demonstrate constructor overloading.
+        </div>
+
+        <div class="exercise">
+            4. Create BankAccount.java and initialize account details using constructors.
+        </div>
+
+        <div class="exercise">
+            5. Create Car.java and set brand and model using constructors.
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>⭐ Day 9 Summary</h2>
+
+        <ul>
+            <li>✔ Constructors initialize objects automatically.</li>
+            <li>✔ Default constructors do not take parameters.</li>
+            <li>✔ Parameterized constructors accept values.</li>
+            <li>✔ The this keyword refers to the current object.</li>
+            <li>✔ Constructors can be overloaded.</li>
+        </ul>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    Day 9 Complete • Next Topic: Inheritance, Encapsulation & Method Overriding
+</div>
+
+</body>
+</html>
